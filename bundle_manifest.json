@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "source_commit": "5095041665557532d98a25dabb01dea28a3d4e16",
+  "files": [
+    {
+      "path": "tracks/bounties/qday_aevum_deploy/.dockerignore",
+      "size": 116,
+      "sha256": "cc7f31a78e65d8702b52af7d52bbc17da991214233152eebfc6f6f112e82752b"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_deploy/Dockerfile",
+      "size": 645,
+      "sha256": "c6e84d1f1e2a74bf047215799f29f81839932f736ac013f2cc7624f4010322f2"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_deploy/LICENSE",
+      "size": 1089,
+      "sha256": "a3811b9cfdf4401ae832b1e32d1731d8c968e669cfe753d1f2843393c6382dc1"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_deploy/THIRD_PARTY_LICENSES.md",
+      "size": 1029,
+      "sha256": "c20cf55e36216b16837933252f5cd5718f2dcf00b9be2615ded7cbebc9444e69"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_deploy/build_public_bundle.mjs",
+      "size": 13447,
+      "sha256": "a2c4ddd4fd9bdc850a00495e7ea4eabb4e00f4a5d1dfd8e65cc36a828bd25b83"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_deploy/test/walletBridgeAndBundle.test.mjs",
+      "size": 25815,
+      "sha256": "7242664da49932d058ce6062382824868564dc5f3b1a49ff27059ac74180ad6b"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_deploy/walletBridge.mjs",
+      "size": 3872,
+      "sha256": "bcc5d5dba900ab1b1fb9a2c50ce83b1cb201d5c8280d74477dc5cbb4e552b91c"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/Dockerfile",
+      "size": 400,
+      "sha256": "dab4457b86004b3cd85c5fadf7a92acd1cd313cf3bffa7c47286454348f6ff8c"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/LICENSE",
+      "size": 1089,
+      "sha256": "a3811b9cfdf4401ae832b1e32d1731d8c968e669cfe753d1f2843393c6382dc1"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/README.md",
+      "size": 6171,
+      "sha256": "63c8de7ac2cc384549d44e88f80e80dfc9d00b850694bd43e795b71e01cefb0d"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/contracts/AevumInvoiceVault.sol",
+      "size": 5307,
+      "sha256": "37badcf2499d6a18ac6d63c203c73a05ada2887a7d8cc352f7bce500c332a742"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/docs/PHASE2_TESTNET_GUIDE.md",
+      "size": 7864,
+      "sha256": "b71e47e0f242ed1135424b1efef6ed36fbdaee1f6288233a85a9495104f93657"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/package.json",
+      "size": 293,
+      "sha256": "d41a04f2a8e77f5dc2755d00ae3a3198fe53f6f4b1904b4917cb84583242a3b3"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/public/index.html",
+      "size": 18310,
+      "sha256": "ad9be069de96055b103fbdf888cd597aa29286b8e3df8f586e8d2cb57853f62f"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/scripts/render_demo_assets.py",
+      "size": 14921,
+      "sha256": "a2d2f4a22a89352a704c5427362a5bc779f37d4968c91c088f34c2b008080db8"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/src/aevum/rpcClient.mjs",
+      "size": 36176,
+      "sha256": "f312c81ec36e3776dad3bc2056bda599eb22fe15d44fec4c73ebc89823f06b0b"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/src/aevum/testnetConfig.mjs",
+      "size": 3138,
+      "sha256": "f2d9046c0b0c4400b361b35391d5023d4f01799293ff9cd1bf8fba44c0715865"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/src/chain/aevumAdapter.mjs",
+      "size": 10812,
+      "sha256": "827cac3eb616ca3ca095300249e042cdb0fa1304aa96e9ee5db86393fcde2fa4"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/src/core/invoiceEngine.mjs",
+      "size": 9575,
+      "sha256": "8f18557e55ae3b47d57fd3539c31288259e72c81ca31f2232111cc1147fe61e3"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/src/server/app.mjs",
+      "size": 6312,
+      "sha256": "007db8c777d16d3acb1a2f35e3ec3de218325cd69b070e855b88e35e841a88ef"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/test/invoiceEngine.test.mjs",
+      "size": 37156,
+      "sha256": "305bd013d78754f92533955fdc55e3e22ba372b55c0103ba9977bf327c641bc1"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/test/test_demo_assets.py",
+      "size": 4072,
+      "sha256": "99ef84f1c777357473d744c6ccde5f5598c399cdddf1fe47ecc6458c581b56e4"
+    },
+    {
+      "path": "tracks/bounties/qday_aevum_invoice/test/testnetRpc.test.mjs",
+      "size": 44098,
+      "sha256": "ef4b9209d351da38a1db7810125aa33d931274a5ed985fc633c111c2d3aa3ef5"
+    }
+  ],
+  "manifest_sha256": "27b9b90d13cdf2ba16de537275d7ee68671cc177d9625b97e8650280943d52c5"
+}

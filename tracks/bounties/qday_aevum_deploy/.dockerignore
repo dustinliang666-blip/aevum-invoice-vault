@@ -1,0 +1,4 @@
+# Keep the default context closed. The named invoice context supplies src and public.
+**
+!Dockerfile
+!.dockerignore

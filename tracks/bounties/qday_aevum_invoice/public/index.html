@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Aevum Invoice Vault</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0b1119; --panel: #121c28; --inset: #0e1722; --line: #26384a;
+      --text: #edf5fa; --muted: #a2b3c5; --accent: #77edce; --warn: #ffc887; --error: #ffa7a7;
+      font: 15px/1.5 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: radial-gradient(ellipse at top right, #14312e 0, transparent 40rem), var(--bg); }
+    main, .masthead { max-width: 1170px; margin: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+    .masthead { min-height: 73px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    header { border-bottom: 1px solid var(--line); background: #0b1119a0; }
+    .network { display: flex; align-items: center; gap: .52rem; font-weight: 650; }
+    .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); }
+    .mode { color: var(--warn); font-size: .79rem; border: 1px solid #61472e; border-radius: 999px; padding: .22rem .7rem; }
+    .hero { padding-block: clamp(1.7rem, 5vw, 3.4rem) 1.55rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.2rem; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1 { font-size: clamp(2.15rem, 5vw, 3.9rem); letter-spacing: -.058em; line-height: 1.03; }
+    h2 { font-size: 1.15rem; letter-spacing: -.015em; }
+    h3 { font-size: 1rem; }
+    p, dt, .muted { color: var(--muted); }
+    .hero p { margin-top: .65rem; }
+    .balance { color: var(--text); font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .balance span { color: var(--accent); }
+    .layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1rem; align-items: start; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: clamp(1rem, 2.5vw, 1.5rem); }
+    form, .stack { display: grid; gap: .8rem; }
+    .panel > * + *, .stage > * + * { margin-top: .85rem; }
+    .stage + .stage { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.15rem; }
+    .stage-head, .row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; }
+    label { display: grid; gap: .26rem; font-size: .86rem; color: var(--muted); }
+    input, select, button { font: inherit; border-radius: 8px; border: 1px solid var(--line); }
+    input, select { color: var(--text); background: var(--inset); padding: .6rem .72rem; width: 100%; min-width: 0; }
+    button { color: var(--text); background: #1e3042; padding: .62rem .78rem; font-weight: 650; cursor: pointer; }
+    button.primary { color: #092821; background: var(--accent); border-color: var(--accent); }
+    button:hover:enabled { filter: brightness(1.12); }
+    button:disabled { cursor: default; opacity: .48; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .address, code, pre { font-family: ui-monospace, Consolas, monospace; font-size: .79rem; overflow-wrap: anywhere; }
+    .status { border-radius: 8px; background: var(--inset); color: var(--muted); border: 1px solid var(--line); padding: .55rem .7rem; }
+    .success { color: var(--accent); }
+    .warning { color: var(--warn); }
+    .error { color: var(--error); }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+    .metrics > div { background: var(--inset); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .7rem; }
+    .metrics dt { font-size: .75rem; }
+    .metrics dd { font-weight: 650; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .audit { list-style: none; margin: .85rem 0 0; padding: 0; }
+    .audit li { display: grid; gap: .25rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+    .audit time { color: var(--muted); font-size: .79rem; }
+    .wide { grid-column: 1 / -1; }
+    .final { margin-block: 1rem 2rem; }
+    summary { cursor: pointer; font-weight: 650; }
+    pre { white-space: pre-wrap; padding: .7rem; color: var(--accent); background: var(--inset); border-radius: 8px; }
+    @media (max-width: 730px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="masthead">
+      <div class="network"><span class="dot" aria-hidden="true"></span> QDay Aevum <span class="muted">/ 44005</span></div>
+      <span class="mode">Offline simulator</span>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div><h1>Invoice Vault</h1><p>Verify a payee, settle in tUSD8, and prove a retry charges nothing.</p></div>
+      <div><div class="muted">Demo payer balance</div><div class="balance"><span id="balance">—</span> tUSD8</div></div>
+    </div>
+    <div class="layout">
+      <section class="panel" aria-labelledby="create-title">
+        <h2 id="create-title">Create invoice</h2>
+        <form id="create">
+          <label>Payee name<input id="payee-name" required maxlength="120" autocomplete="off"></label>
+          <label>Payee address<input id="payee-address" class="address" required maxlength="42" autocomplete="off" spellcheck="false"></label>
+          <label>Amount in tUSD8<input id="amount" value="125.450000" inputmode="decimal" maxlength="85" required autocomplete="off"></label>
+          <label>Memo<input id="memo" value="Brand design deposit" maxlength="240" autocomplete="off"></label>
+          <button class="primary" id="create-button" type="submit" disabled>Create invoice</button>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="settle-title">
+        <h2 id="settle-title">Verify and settle</h2>
+        <label>Invoice<select id="invoice" disabled><option value="">No invoices yet</option></select></label>
+        <p id="invoice-summary" class="muted">Create an invoice to get started.</p>
+        <p id="invoice-payee" class="address" hidden></p>
+        <div class="stage">
+          <h3>Confirmation of Payee</h3>
+          <form id="verify">
+            <label>Name to verify<input id="verify-name" maxlength="120" required autocomplete="off" disabled></label>
+            <button id="verify-button" type="submit" disabled>Verify payee</button>
+          </form>
+          <p id="cop" class="status">Awaiting an invoice.</p>
+        </div>
+        <div class="stage">
+          <div class="row">
+            <button id="pay" type="button" class="primary" disabled>Pay tUSD8</button>
+            <button id="retry" type="button" disabled>Retry Same Payment (Idempotency Proof)</button>
+          </div>
+          <dl class="metrics">
+            <div><dt>First payment debit</dt><dd id="first-debit">—</dd></div>
+            <div><dt>Retry debit</dt><dd id="retry-debit">—</dd></div>
+          </dl>
+          <p id="feedback" class="status" role="status" aria-live="polite">Verify the payee to enable payment.</p>
+          <p id="retry-hash" class="address" hidden></p>
+        </div>
+      </section>
+      <section class="panel wide" aria-labelledby="audit-title">
+        <h2 id="audit-title">Receipt audit log</h2>
+        <p id="empty">Settled invoices appear here. Each payment has one simulated chain receipt.</p>
+        <ol class="audit" id="receipts"></ol>
+      </section>
+    </div>
+    <details class="panel final">
+      <summary>Add QDay Aevum to a wallet · EIP-3085</summary>
+      <p id="chain-note">Loading chain configuration…</p>
+      <pre id="chain-request"></pre>
+      <button id="add-chain" type="button" disabled>Add QDay Aevum</button>
+      <p id="wallet-feedback" role="status"></p>
+    </details>
+  </main>
+  <script>
+    'use strict';
+
+    const byId = id => document.getElementById(id);
+    const attempts = new Map();
+    let config;
+    let invoices = [];
+    let selected = '';
+    let busy = false;
+
+    function format(micro) {
+      const amount = BigInt(micro);
+      return `${amount / 1000000n}.${String(amount % 1000000n).padStart(6, '0')} tUSD8`;
+    }
+
+    async function api(path, body, key) {
+      const options = body === undefined ? {} : {
+        method: 'POST', body: JSON.stringify(body),
+        headers: { 'Content-Type': 'application/json', ...(key ? { 'Idempotency-Key': key } : {}) },
+      };
+      const response = await fetch(path, options);
+      const data = await response.json();
+      if (!response.ok) {
+        const error = new Error(data.message || `Request failed (${response.status}).`);
+        error.status = response.status;
+        error.code = data.error;
+        throw error;
+      }
+      return data;
+    }
+
+    const current = () => invoices.find(invoice => invoice.invoiceId === selected);
+
+    function feedback(message, tone = '') {
+      byId('feedback').textContent = message;
+      byId('feedback').className = `status ${tone}`;
+    }
+
+    function renderControls() {
+      const invoice = current();
+      const open = invoice?.status === 'OPEN';
+      const exact = invoice?.verification?.copStatus === 'EXACT_MATCH';
+      const attempt = attempts.get(selected);
+      byId('create-button').disabled = busy || !config;
+      byId('invoice').disabled = busy || invoices.length === 0;
+      byId('verify-name').disabled = byId('verify-button').disabled = busy || !open;
+      byId('pay').disabled = busy || !open || !exact || Boolean(attempt);
+      byId('retry').disabled = busy || !attempt || (!exact && open) || invoice?.status === 'CANCELLED';
+      byId('add-chain').disabled = busy || !config?.addChainRequest.params[0].rpcUrls.length;
+    }
+
+    function element(tag, value, className) {
+      const node = document.createElement(tag);
+      node.textContent = value;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function render() {
+      if (config) byId('balance').textContent = format(config.accounts.payer.balanceMicroUsd8).split(' ')[0];
+      const select = byId('invoice');
+      select.replaceChildren();
+      if (!invoices.length) select.add(new Option('No invoices yet', ''));
+      for (const invoice of [...invoices].reverse()) {
+        select.add(new Option(`${invoice.invoiceId} · ${invoice.payeeName} · ${invoice.status}`, invoice.invoiceId));
+        if (invoice.receipt && attempts.get(invoice.invoiceId)?.key !== invoice.receipt.idempotencyKey) {
+          const { idempotencyKey: key, payer, amountMicroUsd8 } = invoice.receipt;
+          attempts.set(invoice.invoiceId, { key, body: { payer, amountMicroUsd8 } });
+        }
+      }
+      select.value = selected;
+      const invoice = current();
+      byId('invoice-summary').textContent = invoice ?
+        `${format(invoice.amountMicroUsd8)} · ${invoice.payeeName}${invoice.memo ? ` · ${invoice.memo}` : ''}` :
+        'Create an invoice to get started.';
+      const payee = byId('invoice-payee');
+      payee.hidden = !invoice;
+      payee.textContent = invoice ? `Payee address ${invoice.payee}` : '';
+      const verification = invoice?.verification;
+      const cop = byId('cop');
+      cop.textContent = verification ? verification.riskWarning || 'Exact match. The registered payee is confirmed.' :
+        invoice ? 'Verify the registered payee name before paying.' : 'Awaiting an invoice.';
+      cop.className = `status ${verification ? verification.riskWarning ? 'warning' : 'success' : ''}`;
+      byId('first-debit').textContent = invoice?.receipt ? format(invoice.receipt.amountMicroUsd8) : '—';
+      const replay = attempts.get(selected)?.replay;
+      byId('retry-debit').textContent = replay ? format(replay.chargedMicroUsd8) : '—';
+      byId('retry-debit').className = replay ? 'success' : '';
+      const retryHash = byId('retry-hash');
+      retryHash.hidden = !replay;
+      retryHash.textContent = replay ? `Retry tx hash ${replay.receipt.txHash}` : '';
+
+      const audit = byId('receipts');
+      audit.replaceChildren();
+      const receipts = invoices.filter(item => item.receipt).sort((a, b) => b.receipt.blockNumber - a.receipt.blockNumber);
+      byId('empty').hidden = receipts.length > 0;
+      for (const { receipt } of receipts) {
+        const row = document.createElement('li');
+        const date = new Date(receipt.paidAt * 1000).toISOString();
+        const time = element('time', `Block ${receipt.blockNumber} · ${date}`);
+        time.dateTime = date;
+        row.append(element('strong', `${receipt.invoiceId} · ${receipt.event} · ${format(receipt.amountMicroUsd8)}`), time,
+          element('code', `Tx hash  ${receipt.txHash}`), element('code', `Receipt hash  ${receipt.receiptHash}`),
+          element('code', `Payee  ${receipt.payee}`), element('code', `Payment key  ${receipt.idempotencyKey}`));
+        audit.append(row);
+      }
+      renderControls();
+    }
+
+    async function refresh() {
+      const [latest, list] = await Promise.all([api('/api/config'), api('/api/invoices')]);
+      config = latest;
+      invoices = list.invoices;
+      render();
+    }
+
+    function updateInvoice(invoice) {
+      invoices = invoices.filter(item => item.invoiceId !== invoice.invoiceId).concat(invoice);
+      render();
+    }
+
+    function action(handler) {
+      return async event => {
+        event?.preventDefault();
+        if (busy) return;
+        busy = true;
+        renderControls();
+        try { await handler(); }
+        catch (error) { feedback(error.message, 'error'); }
+        finally { busy = false; renderControls(); }
+      };
+    }
+
+    byId('create').addEventListener('submit', action(async () => {
+      const { invoice } = await api('/api/invoices', {
+        payeeName: byId('payee-name').value, payee: byId('payee-address').value,
+        payer: config.accounts.payer.address, amount: byId('amount').value, memo: byId('memo').value,
+      });
+      selected = invoice.invoiceId;
+      byId('verify-name').value = invoice.payeeName;
+      updateInvoice(invoice);
+      feedback(`${selected} created. Check the payee name before paying.`);
+    }));
+
+    byId('invoice').addEventListener('change', event => {
+      selected = event.target.value;
+      byId('verify-name').value = current()?.payeeName ?? '';
+      feedback(current()?.receipt ? 'Invoice settled. Retry the original request to compare the receipt.' : 'Verify the payee to enable payment.');
+      render();
+    });
+
+    byId('verify').addEventListener('submit', action(async () => {
+      const invoice = current();
+      const verification = await api(`/api/invoices/${selected}/verify-payee`, { payeeName: byId('verify-name').value });
+      updateInvoice({ ...invoice, verification });
+      feedback(verification.riskWarning ? 'Payment blocked until the payee is confirmed.' : 'Payee confirmed. Ready to settle.',
+        verification.riskWarning ? 'warning' : 'success');
+    }));
+
+    async function settle(retry) {
+      const invoice = current();
+      let attempt = attempts.get(selected);
+      if (!retry) {
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        const key = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+        attempt = { key, body: { payer: config.accounts.payer.address, amountMicroUsd8: invoice.amountMicroUsd8 } };
+        attempts.set(selected, attempt);
+      }
+      let result;
+      try {
+        result = await api(`/api/invoices/${selected}/pay`, attempt.body, attempt.key);
+      } catch (error) {
+        if (error.status === 409 && error.code === 'ALREADY_PAID') {
+          attempts.delete(selected);
+          await refresh();
+          feedback('Invoice already settled. Loaded authoritative receipt; retry replays zero-debit proof.', 'warning');
+          return;
+        }
+        throw error;
+      }
+      const hasOriginal = Boolean(invoice.receipt);
+      if ((hasOriginal && (!result.idempotentReplay || JSON.stringify(invoice.receipt) !== JSON.stringify(result.receipt))) ||
+          (result.idempotentReplay && result.chargedMicroUsd8 !== '0')) {
+        throw new Error('Replay proof failed. Check the original receipt in the audit log.');
+      }
+      if (result.idempotentReplay) attempt.replay = result;
+      updateInvoice({ ...invoice, status: 'PAID', receipt: result.receipt });
+      if (!result.idempotentReplay) {
+        const payer = config.accounts.payer;
+        payer.balanceMicroUsd8 = String(BigInt(payer.balanceMicroUsd8) - BigInt(result.chargedMicroUsd8));
+        render();
+      }
+      feedback(result.idempotentReplay ? 'Replay confirmed. Same transaction hash and zero additional debit.' :
+        'Settled once. Retry this same request to prove it cannot charge again.', 'success');
+      try { await refresh(); }
+      catch { feedback('Receipt saved. The account summary could not be refreshed.', 'warning'); }
+    }
+
+    byId('pay').addEventListener('click', action(() => settle(false)));
+    byId('retry').addEventListener('click', action(() => settle(true)));
+
+    byId('add-chain').addEventListener('click', async () => {
+      const status = byId('wallet-feedback');
+      if (!globalThis.ethereum?.request) { status.textContent = 'Open this demo in a browser with an EIP-1193 wallet.'; return; }
+      try {
+        await globalThis.ethereum.request(config.addChainRequest);
+        status.textContent = 'QDay Aevum is available in your wallet.';
+      } catch { status.textContent = 'The wallet did not add QDay Aevum.'; }
+    });
+
+    refresh().then(() => {
+      byId('payee-name').value = config.merchant.name;
+      byId('payee-address').value = config.merchant.address;
+      if (invoices.length) {
+        selected = invoices.at(-1).invoiceId;
+        byId('verify-name').value = current().payeeName;
+      }
+      byId('chain-note').textContent = config.addChainRequest.params[0].rpcUrls.length ?
+        'Adding this network opens your wallet. Invoice payments on this page use the simulator.' :
+        'Set the server’s AEVUM_RPC_URL to an official public endpoint to enable wallet setup.';
+      byId('chain-request').textContent = `await ethereum.request(${JSON.stringify(config.addChainRequest, null, 2)});`;
+      render();
+    }).catch(error => feedback(`Could not load the demo. ${error.message}`, 'error'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "aevum-invoice-vault",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server/app.mjs",
+    "test": "node --test --experimental-test-coverage test/invoiceEngine.test.mjs"
+  },
+  "license": "MIT"
+}
